@@ -97,6 +97,7 @@ function syncMarket(){
 }
 function setDestination(){
   const other=fields.country.value==='otro'
+  $('#route-note').hidden=!fields.country.selectedOptions[0]?.closest('[data-expansion]')
   $('#other').hidden=!other
   fields.other.required=other
   fields.other.disabled=!other
@@ -198,6 +199,12 @@ form.onsubmit=async e=>{
 }
 
 for(const link of document.querySelectorAll('.network a[data-iso]')){
+  if(link.hasAttribute('aria-current')) link.onclick=()=>{
+    fields.country.value=body.market
+    fields.country.dispatchEvent(new Event('input',{bubbles:true}))
+    syncMarket()
+    setDestination()
+  }
   const group=link.closest('.atlas') ? '.market-links' : '.atlas'
   const peer=document.querySelector(group+' a[data-iso="'+link.dataset.iso+'"]')
   for(const event of ['mouseenter','mouseleave','focus','blur']){
