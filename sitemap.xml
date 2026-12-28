@@ -1,33 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://wexmorenergy.com/</loc>
-    <lastmod>2026-08-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://wexmorenergy.com/marcas/longi/</loc>
-    <lastmod>2026-08-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://wexmorenergy.com/marcas/deye/</loc>
-    <lastmod>2026-08-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://wexmorenergy.com/marcas/felicity-solar/</loc>
-    <lastmod>2026-08-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://wexmorenergy.com/marcas/ecoflow/</loc>
-    <lastmod>2026-08-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
+<url><loc>https://wexmorenergy.com/</loc></url>
+<url><loc>https://wexmorenergy.com/must/</loc></url>
+<url><loc>https://wexmorenergy.com/must/hbp18-2024-olv/</loc></url>
+<url><loc>https://wexmorenergy.com/must/hbp30-3024-lv/</loc></url>
+<url><loc>https://wexmorenergy.com/must/hbp33-6048-tlv/</loc></url>
+<url><loc>https://wexmorenergy.com/venezuela/</loc></url>
+<url><loc>https://wexmorenergy.com/ecuador/</loc></url>
+<url><loc>https://wexmorenergy.com/nicaragua/</loc></url>
+<url><loc>https://wexmorenergy.com/costa-rica/</loc></url>
+<url><loc>https://wexmorenergy.com/haiti/</loc></url>
+<url><loc>https://wexmorenergy.com/fr/</loc></url>
+<url><loc>https://wexmorenergy.com/fr/must/</loc></url>
+<url><loc>https://wexmorenergy.com/fr/must/hbp18-2024-olv/</loc></url>
+<url><loc>https://wexmorenergy.com/fr/must/hbp30-3024-lv/</loc></url>
+<url><loc>https://wexmorenergy.com/fr/must/hbp33-6048-tlv/</loc></url>
+<url><loc>https://wexmorenergy.com/fr/haiti/</loc></url>
+<url><loc>https://wexmorenergy.com/ht/</loc></url>
+<url><loc>https://wexmorenergy.com/ht/must/</loc></url>
+<url><loc>https://wexmorenergy.com/ht/must/hbp18-2024-olv/</loc></url>
+<url><loc>https://wexmorenergy.com/ht/must/hbp30-3024-lv/</loc></url>
+<url><loc>https://wexmorenergy.com/ht/must/hbp33-6048-tlv/</loc></url>
+<url><loc>https://wexmorenergy.com/ht/haiti/</loc></url>
+<url><loc>https://wexmorenergy.com/contacto/</loc></url>
+<url><loc>https://wexmorenergy.com/empresa/</loc></url>
+<url><loc>https://wexmorenergy.com/catalogo/</loc></url>
+<url><loc>https://wexmorenergy.com/marcas/deye/</loc></url>
+<url><loc>https://wexmorenergy.com/marcas/ecoflow/</loc></url>
+<url><loc>https://wexmorenergy.com/marcas/felicity-solar/</loc></url>
+<url><loc>https://wexmorenergy.com/marcas/longi/</loc></url>
 </urlset>

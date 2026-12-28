@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
-
+Disallow: /api/
+Disallow: /ventas/
 Sitemap: https://wexmorenergy.com/sitemap.xml
