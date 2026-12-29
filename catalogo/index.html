@@ -8,8 +8,8 @@
 <meta property="og:url" content="https://wexmorenergy.com/catalogo/"><meta property="og:image" content="https://wexmorenergy.com/assets/2.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://wexmorenergy.com/assets/2.jpg">
 <link rel="preload" href="/assets/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/legacy.css"><script defer src="/assets/icons.js"></script><script defer src="/assets/hbp.js"></script><script defer src="/assets/catalogo.js"></script><link rel="stylesheet" href="/assets/site.css?v=2">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://wexmorenergy.com/#organization", "name": "Wexmorenergy Corp.", "alternateName": "Wexmor Energy", "url": "https://wexmorenergy.com/", "logo": "https://wexmorenergy.com/assets/wexmor.svg", "telephone": "+1-561-312-2929", "email": "sales@wexmorenergy.com", "address": {"@type": "PostalAddress", "streetAddress": "Torre de las Américas, Torre A, piso 12", "addressLocality": "Panama City", "addressCountry": "PA"}}, {"@type": "WebPage", "url": "https://wexmorenergy.com/catalogo/", "name": "Catálogo de equipos solares al por mayor", "description": "Busca equipos por marca, modelo o potencia y configura tu solicitud de contenedores completos.", "inLanguage": "es", "publisher": {"@id": "https://wexmorenergy.com/#organization"}}]}</script><script defer src="/assets/site.js?v=2"></script>
+<link rel="stylesheet" href="/assets/legacy.css"><script defer src="/assets/icons.js"></script><script defer src="/assets/hbp.js"></script><script defer src="/assets/catalogo.js?v=6"></script><link rel="stylesheet" href="/assets/site.css?v=6">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://wexmorenergy.com/#organization", "name": "Wexmorenergy Corp.", "alternateName": "Wexmor Energy", "url": "https://wexmorenergy.com/", "logo": "https://wexmorenergy.com/assets/wexmor.svg", "telephone": "+1-561-312-2929", "email": "sales@wexmorenergy.com", "address": {"@type": "PostalAddress", "streetAddress": "Torre de las Américas, Torre A, piso 12", "addressLocality": "Panama City", "addressCountry": "PA"}}, {"@type": "WebPage", "url": "https://wexmorenergy.com/catalogo/", "name": "Catálogo de equipos solares al por mayor", "description": "Busca equipos por marca, modelo o potencia y configura tu solicitud de contenedores completos.", "inLanguage": "es", "publisher": {"@id": "https://wexmorenergy.com/#organization"}}]}</script><script defer src="/assets/site.js?v=6"></script>
 </head><body data-market="" data-model="">
 <header><div class="wrap bar"><a href="/"><img class="wordmark" src="/assets/wexmor.svg" crossorigin="anonymous" width="186" height="30" alt="Wexmor Energy"></a>
 <nav id="navigation"><a href="/must/">Modelos</a><a href="/#mercados">Mercados</a><a href="/catalogo/">Catálogo</a><a href="/empresa/">Empresa</a></nav>
@@ -56,6 +56,7 @@
                         <button id="clear-filters" type="button" class="text-xs font-semibold text-neutral-500 hover:text-white">Limpiar filtros</button>
                         <a href="#container-cart">Ver mi solicitud ↓</a>
                     </div>
+                    <a class="selection-strip" href="#container-cart" hidden><span aria-live="polite"></span><b>Ver solicitud ↓</b></a>
                     <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5" aria-live="polite"></div>
                 </div>
 
@@ -97,12 +98,13 @@
                         <textarea aria-label="Observaciones" id="request-notes" rows="2" placeholder="Observaciones, voltaje requerido, origen preferido…" class="w-full resize-none rounded-xl border border-neutral-800 bg-black px-4 py-3 text-sm outline-none focus:border-amber-500"></textarea>
                         <button id="send-proposal" type="button" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 px-5 py-4 text-sm font-black text-black transition hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-40">
                             <i data-lucide="message-square" class="w-5 h-5"></i>
-                            Enviar propuesta por WhatsApp
+                            Preparar solicitud en WhatsApp
                         </button>
                         <button id="copy-proposal" type="button" class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-neutral-700 px-5 py-3 text-xs font-bold text-neutral-300 hover:border-neutral-500 hover:text-white">
                             <i data-lucide="copy" class="w-4 h-4"></i>
                             Copiar resumen
                         </button>
+                        <a class="back-to-list" href="#catalog-search">↑ Volver a los productos</a>
                     </div>
                 </div>
             </div>
@@ -303,7 +305,7 @@
         </section>
 </div></div><section class="wrap block steps"><h2>Cómo comprar</h2><ol><li><b>Elige un modelo</b><p>Indica el país y el volumen estimado. Si necesitas ayuda, describe el uso previsto.</p></li><li><b>Recibe tu propuesta</b><p>Ventas confirma la referencia, precio, plazo, garantía y forma de pago por escrito.</p></li><li><b>Coordina la entrega</b><p>Acordamos el punto de entrega y revisamos el transporte y la documentación de las baterías.</p></li></ol></section><section class="brands"><div class="wrap"><h2 id="brands-title">Marcas del catálogo</h2><div><a href="/must/"><img loading="lazy" width="112" height="56" src="/assets/brands/must.svg" alt="MUST"></a><a href="/marcas/deye/"><img loading="lazy" width="112" height="56" src="/assets/brands/deye-mini.webp" alt="Deye"></a><a href="/marcas/felicity-solar/"><img loading="lazy" width="112" height="56" src="/assets/brands/felicity-logo-new-mini.webp" alt="Felicity Solar"></a><a href="/marcas/longi/"><img loading="lazy" width="112" height="56" src="/assets/brands/longi-mini.webp" alt="LONGi"></a><a href="/catalogo/?marca=Trina+Solar"><img loading="lazy" width="112" height="56" src="/assets/brands/trina.svg" alt="Trina Solar"></a><a href="/marcas/ecoflow/"><img loading="lazy" width="112" height="56" src="/assets/brands/ecoflow-logo-mini.webp" alt="EcoFlow"></a></div></div></section><section class="quote" id="cotizador"><div class="wrap">
 <div><div class="kicker">Ventas y posventa</div><h2>Cotización mayorista</h2><p>Consulta precio y disponibilidad según el volumen y el destino.</p>
-<a class="direct" href="https://wa.me/15613122929?text=Solicito%20una%20cotizaci%C3%B3n%20mayorista%2C%20disponibilidad%20y%20condiciones%20de%20entrega.%20MUST"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4.3 17.5a9.6 9.6 0 1 1 3 2.8L2 22Z"/><path d="M8.5 7q-3 3 2 7t6 .5l-2.5-1.4-1 1Q10 13 9 10l1-1Z" stroke-linejoin="round"/></svg> WhatsApp &nbsp; ↗</a><br><a href="mailto:sales@wexmorenergy.com">sales@wexmorenergy.com</a></div>
+<a class="direct" href="https://wa.me/15613122929?text=Solicito%20una%20cotizaci%C3%B3n%20mayorista%2C%20disponibilidad%20y%20condiciones%20de%20entrega.%20MUST"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4.3 17.5a9.6 9.6 0 1 1 3 2.8L2 22Z"/><path d="M8.5 7q-3 3 2 7t6 .5l-2.5-1.4-1 1Q10 13 9 10l1-1Z" stroke-linejoin="round"/></svg> Consulta rápida por WhatsApp ↗</a><br><a href="mailto:sales@wexmorenergy.com">sales@wexmorenergy.com</a></div>
 <form id="container-lead-form" method="dialog" data-status="Solicitud recibida. Referencia|No se pudo confirmar la recepción. Reintenta o utiliza WhatsApp o correo.|Confirma el envío en tu aplicación.|Introduce un correo válido o número con prefijo internacional.|Enviando…" data-intro="Solicito una cotización mayorista, disponibilidad y condiciones de entrega.">
 <label>Empresa<input name="company" autocomplete="organization" maxlength="120" required></label>
 <label>País de destino<select name="country" autocomplete="country-name" required><option value="">Seleccionar</option><option value="venezuela" >Venezuela</option><option value="ecuador" >Ecuador</option><option value="nicaragua" >Nicaragua</option><option value="costa-rica" >Costa Rica</option><option value="haiti" >Haití</option><optgroup data-expansion label="Mercados en expansión"><option value="republica-dominicana" >República Dominicana</option><option value="guatemala" >Guatemala</option><option value="jamaica" >Jamaica</option><option value="honduras" >Honduras</option></optgroup><option value="otro">Otro destino</option></select></label>
@@ -322,9 +324,9 @@
 </details>
 <label class="wide consent"><input type="checkbox" name="consent" required>Autorizo a Wexmor Energy a guardar mis datos para gestionar esta consulta.</label>
 <details class="wide"><summary>Privacidad</summary><p>Wexmorenergy Corp. utiliza los datos de la solicitud para cotizar y dar seguimiento comercial. Si eliges WhatsApp o correo, confirma el envío en esa aplicación. Puedes pedir acceso, corrección o eliminación de tus datos en <a href="mailto:sales@wexmorenergy.com">sales@wexmorenergy.com</a>.</p></details>
-<p class="wide">Elige WhatsApp o correo y confirma el envío en tu aplicación.</p>
-<button class="btn" value="whatsapp" type="submit"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4.3 17.5a9.6 9.6 0 1 1 3 2.8L2 22Z"/><path d="M8.5 7q-3 3 2 7t6 .5l-2.5-1.4-1 1Q10 13 9 10l1-1Z" stroke-linejoin="round"/></svg> WhatsApp</button>
-<button class="ghost" value="email" type="submit">Correo ↗</button>
+<p class="wide">Revisa la solicitud completa y confirma el envío en WhatsApp o en tu correo.</p>
+<button class="btn" value="whatsapp" type="submit"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4.3 17.5a9.6 9.6 0 1 1 3 2.8L2 22Z"/><path d="M8.5 7q-3 3 2 7t6 .5l-2.5-1.4-1 1Q10 13 9 10l1-1Z" stroke-linejoin="round"/></svg> Preparar en WhatsApp</button>
+<button class="ghost" value="email" type="submit">Preparar por correo ↗</button>
 <p role="status" class="wide" tabindex="-1"></p>
 <noscript><p>Consulta precio y disponibilidad según el volumen y el destino. <a href="mailto:sales@wexmorenergy.com">sales@wexmorenergy.com</a></p><style>form>button{display:none}.slideControls button{display:none}</style></noscript><datalist id="buyers"><option>Distribuidor</option><option>Instalador</option><option>Empresa / Proyecto</option></datalist><datalist id="payment"><option>Transferencia bancaria internacional</option><option>USDT</option><option>Por definir</option></datalist></form></div></section>
 </main><footer id="contacto"><div class="wrap"><div><img class="wordmark" src="/assets/wexmor.svg" crossorigin="anonymous" width="186" height="30" alt="Wexmor Energy"><p>© Wexmorenergy Corp.</p></div>

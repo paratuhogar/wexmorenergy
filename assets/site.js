@@ -62,7 +62,7 @@ function rotate(delta) {
   $('.scene').replaceChildren(pic)
   const link=$('.slideControls a')
   link.href=card.querySelector('a').href
-  link.innerHTML='<b>0'+(current+1)+'</b> / 03 &nbsp; · &nbsp; '+card.dataset.product+' &nbsp; ↗'
+  link.innerHTML='<b>'+card.dataset.power+' kW</b> · '+card.dataset.product+' ↗'
 }
 document.querySelectorAll('.slideControls button').forEach((button,i)=>button.onclick=()=>rotate(i?1:-1))
 function remember(name,value) {
@@ -84,6 +84,18 @@ function choose(field,value){
 }
 choose(fields.country,params.get('pais') || body.market || remember('country'))
 choose(fields.products,body.model||params.get('modelo'))
+function syncModel(){
+  const sku=fields.products.value
+  const index=cards.findIndex(card=>card.dataset.product===sku)
+  if(index>=0 && index!==current) rotate(index-current)
+  for(const link of document.querySelectorAll('.langs a')){
+    const url=new URL(link.href)
+    if(sku.startsWith('HBP')) url.searchParams.set('modelo',sku)
+    else url.searchParams.delete('modelo')
+    link.href=url
+  }
+}
+syncModel()
 function syncMarket(){
   const destination=fields.country.value
   if(destination) remember('country',destination)
@@ -110,18 +122,30 @@ function setDestination(){
   }
 }
 fields.country.onchange=()=>{syncMarket();setDestination()}
-fields.other.oninput=fields.products.onchange=setDestination
+fields.other.oninput=setDestination
+fields.products.onchange=()=>{syncModel();setDestination()}
 syncMarket()
 setDestination()
 function selectModel(card){
   fields.products.value=card.dataset.product
+  syncModel()
   fields.products.dispatchEvent(new Event('input',{bubbles:true}))
   setDestination()
 }
 cards.forEach(card=>card.querySelector('.select').onclick=()=>selectModel(card))
 if (cards.length){
   $('.hero-quote').onclick=()=>selectModel(cards[current])
-  $('.bar .compact').onclick=()=>{if(!fields.products.value) selectModel(cards[current])}
+  for (const a of document.querySelectorAll('.bar .compact, .tour-quote')) {
+    a.onclick=()=>{
+      if(!fields.products.value) selectModel(cards[current])
+      if(a.matches('.tour-quote')) {
+        const target=$('#cotizador')
+        target.tabIndex=-1
+        target.focus({preventScroll:true})
+        target.scrollIntoView()
+      }
+    }
+  }
 }
 const [success,failure,confirmSend,invalid,sending]=form.dataset.status.split('|')
 const statusBox=form.querySelector('[role=status]')

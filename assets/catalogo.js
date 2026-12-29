@@ -16,12 +16,12 @@
             {id:'must-6k', category:'inverters', brand:'MUST', model:'PV1800 LV2 6.2 kW', specs:['6,2 kW','Off-grid','MPPT integrado'], pack:'Pallet estimado: 16 unidades', fill:0.25, step:16, image:'/assets/brands/must.svg', visual:'brand'},
             {id:'must-12k', category:'inverters', brand:'MUST', model:'Híbrido 12 kW', specs:['12 kW','Alta potencia','Aplicación residencial/comercial'], pack:'Pallet estimado: 12 unidades', fill:0.36, step:12, image:'/assets/brands/must.svg', visual:'brand'},
 
-            {id:'deye-rwf10', category:'batteries', brand:'Deye', model:'RW-F10.6', specs:['10,64 kWh','LiFePO₄','Montaje en pared'], pack:'Pallet estimado: 8 unidades · litio', fill:0.58, step:8, image:'/assets/products/deye-50kw-premium.webp', visual:'cutout', regulated:true},
-            {id:'deye-bosg', category:'batteries', brand:'Deye', model:'BOS-G HV Module', specs:['5,12 kWh/módulo','Alta tensión','Sistema modular'], pack:'Pallet estimado: 12 módulos · litio', fill:0.42, step:12, image:'/assets/products/deye-50kw-premium.webp', visual:'cutout', regulated:true},
+            {id:'deye-rwf10', category:'batteries', brand:'Deye', model:'RW-F10.6', specs:['10,64 kWh','LiFePO₄','Montaje en pared'], pack:'Pallet estimado: 8 unidades · litio', fill:0.58, step:8, image:'/assets/brands/deye-mini.webp', visual:'brand', regulated:true},
+            {id:'deye-bosg', category:'batteries', brand:'Deye', model:'BOS-G HV Module', specs:['5,12 kWh/módulo','Alta tensión','Sistema modular'], pack:'Pallet estimado: 12 módulos · litio', fill:0.42, step:12, image:'/assets/brands/deye-mini.webp', visual:'brand', regulated:true},
             {id:'felicity-lpba100', category:'batteries', brand:'Felicity Solar', model:'LPBA 48 V 100 Ah', specs:['5,12 kWh','LiFePO₄','48 V'], pack:'Pallet estimado: 12 unidades · litio', fill:0.4, step:12, image:'/assets/brands/felicity-logo-new.png', visual:'brand', regulated:true},
             {id:'felicity-lpba300', category:'batteries', brand:'Felicity Solar', model:'LPBA 48 V 300 Ah', specs:['15 kWh aprox.','LiFePO₄','Alta capacidad'], pack:'Pallet estimado: 4 unidades · litio', fill:0.82, step:4, image:'/assets/brands/felicity-logo-new.png', visual:'brand', regulated:true},
             {id:'must-lp1600', category:'batteries', brand:'MUST', model:'LP1600 51,2 V', specs:['5,12 kWh','LiFePO₄','Rack / pared'], pack:'Pallet estimado: 12 unidades · litio', fill:0.4, step:12, image:'/assets/brands/must.svg', visual:'brand', regulated:true},
-            {id:'ecoflow-dpu-batt', category:'batteries', brand:'EcoFlow', model:'DELTA Pro Ultra Battery', specs:['6,144 Wh','Apilable','Sistema DPU'], pack:'Pallet estimado: 8 unidades · litio', fill:0.52, step:8, image:'/assets/products/ecoflow-dpu-premium.webp', visual:'cutout', regulated:true},
+            {id:'ecoflow-dpu-batt', category:'batteries', brand:'EcoFlow', model:'DELTA Pro Ultra Battery', specs:['6,144 Wh','Apilable','Sistema DPU'], pack:'Pallet estimado: 8 unidades · litio', fill:0.52, step:8, image:'/assets/brands/ecoflow-logo-mini.webp', visual:'brand', regulated:true},
 
             {id:'eco-river2pro', category:'stations', brand:'EcoFlow', model:'RIVER 2 Pro', specs:['768 Wh','800 W','Portátil'], pack:'Pallet estimado: 24 unidades · litio', fill:0.22, step:24, image:'/assets/products/ecoflow-dpu-premium.webp', visual:'cutout', regulated:true},
             {id:'eco-delta2max', category:'stations', brand:'EcoFlow', model:'DELTA 2 Max', specs:['2,048 Wh','2,400 W','Expandable'], pack:'Pallet estimado: 12 unidades · litio', fill:0.36, step:12, image:'/assets/products/ecoflow-dpu-premium.webp', visual:'cutout', regulated:true},
@@ -175,7 +175,22 @@
             const cartItems = $('cart-items');
             const emptyCart = $('empty-cart');
             const cartPanel = $('container-cart');
+            const selection = document.querySelector('.selection-strip');
+            const quoteLink = document.querySelector('.bar .compact');
 
+            // Keep filters for reloads and back navigation, including jumps to the cart.
+            const filterKey = 'wexmor-catalog-filters';
+            function saveFilters() {
+                const {category, brand, search} = state;
+                try { sessionStorage.setItem(filterKey, JSON.stringify({category,brand,search,source:requested})); } catch {}
+            }
+            function restoredFilters() {
+                if (performance.getEntriesByType('navigation')[0]?.type === 'navigate') return;
+                try {
+                    const saved = JSON.parse(sessionStorage.getItem(filterKey));
+                    if (saved?.source === requested) return saved;
+                } catch {}
+            }
             $('catalog-count').textContent = CATALOG.length;
 
             CATEGORIES.forEach(category => {
@@ -186,6 +201,7 @@
                 button.innerHTML = `<i data-lucide="${category.icon}" class="w-4 h-4"></i>${category.label}`;
                 button.addEventListener('click', () => {
                     state.category = category.id;
+                    saveFilters();
                     renderAll();
                 });
                 categoryFilters.appendChild(button);
@@ -205,7 +221,9 @@
             function normalizeSearch(text) {
                 return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
                     .replace(/(\d),(\d)/g,'$1.$2').replace(/(\d)\s+(k?wh?|v|ah)\b/g,'$1$2')
-                    .replace(/[-–/]+/g,' ').trim();
+                    .replace(/[-–/]+/g,' ')
+                    .replace(/\b(\d+(?:\.\d+)?)k(wh?)\b/g, (_,n,unit)=>Math.round(Number(n)*1e6)/1000+unit)
+                    .trim();
             }
             const searchIndex = CATALOG.map(product => {
                 const text = normalizeSearch([product.brand, product.model, ...product.specs, categories[product.category]].join(' '));
@@ -224,12 +242,11 @@
             }
 
             function productVisual(product) {
-                const classes = product.visual === 'photo'
-                    ? 'h-32 w-full object-cover'
-                    : product.visual === 'cutout'
-                        ? 'h-32 w-full object-contain p-3'
-                        : 'h-32 w-full object-contain p-7';
-                return `<div class="overflow-hidden rounded-2xl bg-gradient-to-br from-neutral-800 to-black border border-neutral-800"><img src="${product.image}" alt="${product.brand} ${product.model}" width="480" height="480" loading="lazy" class="${classes}"></div>`;
+                const logo = product.visual === 'brand';
+                const label = logo ? product.brand : 'Imagen de referencia · ' + product.brand;
+                const photo = `<img src="${product.image}" alt="${label}" width="480" height="480" loading="lazy">`;
+                const content = product.page ? `<a href="${product.page}" aria-label="Ver ${product.model}">${photo}</a>` : photo;
+                return `<div class="product-visual ${product.visual}">${content}${logo ? '' : '<small>Imagen de referencia</small>'}</div>`;
             }
 
             function renderProducts() {
@@ -253,7 +270,7 @@
                                 <div class="grid gap-2 text-sm text-neutral-300">
                                     <a href="${product.page ? product.pdf : '/assets/specs/'+product.id+'.pdf'}" target="_blank" rel="noopener noreferrer" class="underline">Ficha PDF ligera ↗</a>
                                     ${product.pdf&&!product.page ? `<a href="${product.pdf}" target="_blank" rel="noopener noreferrer">PDF original ↗</a>` : ''}
-                                    ${quantity ? '<a class="text-amber-400" href="#container-cart">Ver solicitud ↓</a>' : ''}
+                                    ${quantity ? '<a class="text-amber-400" href="#container-cart">Revisar cantidad ↓</a>' : ''}
                                 </div>
                                 <div class="flex items-center rounded-xl border border-neutral-700 bg-black overflow-hidden">
                                     <button type="button" data-action="minus" data-id="${product.id}" class="w-10 h-10 text-lg text-neutral-400 hover:bg-neutral-800 hover:text-white" aria-label="Quitar un contenedor de ${product.model}">−</button>
@@ -313,16 +330,21 @@
 
             function renderCart() {
                 const entries = cartEntries();
+                const item = entries[0];
+                quoteLink.href = item ? '#container-cart' : '#cotizador';
+                selection.hidden = !item;
+                selection.querySelector('span').textContent = item
+                    ? `${item.quantity} ${item.quantity===1?'contenedor':'contenedores'} · ${item.product.brand} ${item.product.model}` : '';
                 emptyCart.classList.toggle('hidden', entries.length > 0);
                 cartItems.classList.toggle('hidden', entries.length === 0);
                 $('send-proposal').disabled = entries.length === 0;
                 $('copy-proposal').disabled = entries.length === 0;
 
                 cartItems.innerHTML = entries.map(({product, quantity}) => `
-                    <div class="p-4 flex items-center gap-3">
+                    <div class="cart-line p-4 flex items-center gap-3">
                         <div class="min-w-0 flex-1">
                             <span class="text-[9px] font-bold uppercase tracking-wider text-amber-500">${product.brand}</span>
-                            <p class="text-sm font-bold truncate">${product.model}</p>
+                            <p class="text-sm font-bold">${product.model}</p>
                             <p class="text-[10px] text-neutral-500">${quantity} ${quantity === 1 ? 'contenedor completo' : 'contenedores completos'} · 40’ HC</p>
                         </div>
                         <div class="flex items-center gap-2">
@@ -397,11 +419,13 @@
 
             searchInput.addEventListener('input', () => {
                 state.search = searchInput.value;
+                saveFilters();
                 renderProducts();
                 lucide.createIcons();
             });
             brandFilter.addEventListener('change', () => {
                 state.brand = brandFilter.value;
+                saveFilters();
                 renderProducts();
                 lucide.createIcons();
             });
@@ -411,6 +435,7 @@
                 state.search = '';
                 searchInput.value = '';
                 brandFilter.value = 'all';
+                saveFilters();
                 renderAll();
             });
             $('reset-container').addEventListener('click', () => {
@@ -451,6 +476,11 @@
             });
 
             const requested = new URLSearchParams(location.search).get('marca');
-            if ([...brandFilter.options].some(o=>o.value===requested)) brandFilter.value=state.brand=requested;
+            const saved=restoredFilters();
+            const brand=saved?.brand || requested;
+            if ([...brandFilter.options].some(o=>o.value===brand)) brandFilter.value=state.brand=brand;
+            if (CATEGORIES.some(c=>c.id===saved?.category)) state.category=saved.category;
+            if (typeof saved?.search==='string') searchInput.value=state.search=saved.search;
+            saveFilters();
             renderAll();
         })();
