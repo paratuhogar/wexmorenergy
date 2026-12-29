@@ -114,7 +114,7 @@ function setDestination(){
   fields.other.required=other
   fields.other.disabled=!other
   const country=other?fields.other.value.trim():fields.country.selectedIndex?fields.country.selectedOptions[0].text:''
-  const sku=fields.products.selectedIndex?fields.products.selectedOptions[0].text:'MUST'
+  const sku=fields.products.selectedIndex?fields.products.selectedOptions[0].text:''
   for(const a of document.querySelectorAll('a.direct')) {
     const url=new URL(a.href)
     url.searchParams.set('text',[form.dataset.intro,sku,country].filter(Boolean).join(' · '))
@@ -188,7 +188,7 @@ form.onsubmit=async e=>{
     const lines=[form.dataset.intro]
     for(const el of form.querySelectorAll('input:not([type=checkbox]),select,textarea')){
       if(el.disabled||!el.value.trim()||(el.name==='country'&&el.value==='otro'))continue
-      lines.push(el.labels[0].firstChild.textContent+' — '+(el.selectedOptions?.[0].text||el.value))
+      lines.push(el.labels[0].firstChild.textContent+' — '+(el.name==='payment'?el.value:el.selectedOptions?.[0].text||el.value))
     }
     const text=encodeURIComponent(lines.join('\n'))
     track(channel)
@@ -245,7 +245,7 @@ if (tourButton) {
 
   async function loadTour() {
     const [module, response] = await Promise.all([
-      import('./recorrido.js?v=5'), fetch('/assets/recorrido.html?v=5')
+      import('./recorrido.js?v=7'), fetch('/assets/recorrido.html?v=5')
     ])
     if (!response.ok) throw Error('Tour unavailable')
     const template = document.createElement('template')

@@ -349,7 +349,7 @@
                         </div>
                         <div class="flex items-center gap-2">
                             <button type="button" aria-label="Quitar contenedor" data-cart-minus="${product.id}" class="w-8 h-8 rounded-lg border border-neutral-700 text-neutral-400 hover:text-white">−</button>
-                            <input data-cart-input="${product.id}" type="number" min="0" max="99" value="${quantity}" aria-label="Cantidad de contenedores" class="w-16 rounded-lg border border-neutral-700 bg-black px-2 py-2 text-center text-sm font-bold outline-none focus:border-amber-500">
+                            <input data-cart-input="${product.id}" type="number" min="1" step="1" max="99" required value="${quantity}" aria-label="Cantidad de contenedores" class="w-16 rounded-lg border border-neutral-700 bg-black px-2 py-2 text-center text-sm font-bold outline-none focus:border-amber-500">
                             <button type="button" aria-label="Añadir contenedor" data-cart-plus="${product.id}" class="w-8 h-8 rounded-lg bg-amber-500 text-black hover:bg-amber-400">+</button>
                         </div>
                     </div>`).join('');
@@ -362,7 +362,9 @@
                     
                     changeQuantity(button.dataset.cartPlus, 1);
                 }));
-                cartItems.querySelectorAll('[data-cart-input]').forEach(input => input.addEventListener('change', () => changeQuantity(input.dataset.cartInput, 0, Math.max(0, parseInt(input.value) || 0))));
+                cartItems.querySelectorAll('[data-cart-input]').forEach(input => input.addEventListener('change', () => {
+                    if (input.reportValidity()) changeQuantity(input.dataset.cartInput, 0, input.valueAsNumber);
+                }));
             }
 
             function renderFilters() {
@@ -398,22 +400,22 @@
                 const destination = $('request-destination').value.trim() || 'No indicado';
                 const notes = $('request-notes').value.trim() || 'Sin observaciones';
                 const regulated = entries.some(entry => entry.product.regulated);
-                const isHbp=entries.some(e=>e.product.page);
                 const lines = entries.map(({product, quantity}) => `• ${product.brand} ${product.model}: ${quantity} ${quantity === 1 ? 'contenedor completo' : 'contenedores completos'} de 40’ HC`);
                 return [
                     `SOLICITUD DE COTIZACIÓN ${requestCode()}`,
                     '',
                     `Cliente/empresa: ${name}`,
                     `Destino: ${destination}`,
-                    isHbp?'Volumen orientativo por confirmar':'Formato: carga completa de una sola referencia y fábrica',
+                    'Formato: contenedores completos de una sola referencia y fábrica',
                     '',
+                    ...($('request-payment').value ? ['Preferencia de pago: '+$('request-payment').value, ''] : []),
                     'PRODUCTO SELECCIONADO',
                     ...lines,
                     '',
                     `Mercancía con litio: ${regulated ? 'Sí — requiere validación' : 'No identificada'}`,
                     `Observaciones: ${notes}`,
                     '',
-                    'Solicito confirmar unidades por contenedor, paletización, disponibilidad, origen, plazo, precio y condiciones de pago.'
+                    'Solicito confirmar unidades por contenedor, paletización, disponibilidad, origen, plazo, precio y condiciones de pago por transferencia bancaria internacional o USDT.'
                 ].join('\n');
             }
 
@@ -446,12 +448,12 @@
                 }
             });
             $('send-proposal').addEventListener('click', () => {
-                if (!cartEntries().length) return;
+                if (!cartEntries().length || !cartItems.querySelector('[data-cart-input]').reportValidity()) return;
                 window.track?.("whatsapp", cartEntries()[0].product.model);
                 window.open(`https://wa.me/15613122929?text=${encodeURIComponent(proposalText())}`, '_blank', 'noopener,noreferrer');
             });
             $('copy-proposal').addEventListener('click', async () => {
-                if (!cartEntries().length) return;
+                if (!cartEntries().length || !cartItems.querySelector('[data-cart-input]').reportValidity()) return;
                 const text = proposalText();
                 try {
                     await navigator.clipboard.writeText(text);

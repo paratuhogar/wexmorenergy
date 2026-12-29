@@ -6,28 +6,28 @@ const labels = {
 }[language]
 const chapters = {
  es:[
- [0, "Equipos", "Venta mayorista · MUST", "Elige la potencia", "Compara las estaciones MUST de 2, 3 y 6 kW según las necesidades de tus clientes.", "Estaciones MUST de 2, 3 y 6 kW. Imágenes de las series HBP1800 OLV, HBP3000 LV y HBP3300 TLV."],
- [5, "Embalaje", "Serie HBP · 2, 3 y 6 kW", "Embalaje de<br>los equipos", "Cada estación va en su propia caja. Indica cuántas unidades quieres de cada modelo.", "Los tres equipos se embalan en cajas MUST."],
- [9, "Carga", "Pedidos por volumen", "Carga del<br>contenedor", "Las cajas se agrupan en el contenedor. Consultamos la disponibilidad y el precio según el volumen de tu pedido.", "Las cajas de MUST entran en el contenedor de Wexmor Energy."],
+ [0, "Equipos", "Por contenedor · MUST", "Elige la potencia", "Compara las estaciones MUST de 2, 3 y 6 kW según las necesidades de tus clientes.", "Estaciones MUST de 2, 3 y 6 kW. Imágenes de las series HBP1800 OLV, HBP3000 LV y HBP3300 TLV."],
+ [5, "Embalaje", "Serie HBP · 2, 3 y 6 kW", "Embalaje de<br>los equipos", "Cada estación se embala por separado. Elige una sola referencia para tu contenedor.", "Los tres equipos se embalan en cajas MUST."],
+ [9, "Carga", "Pedido mínimo", "Un contenedor<br>completo", "Solo vendemos contenedores completos. Confirmamos cuántas cajas caben según el modelo y el embalaje.", "Las cajas de MUST entran en el contenedor de Wexmor Energy."],
  [15, "Embarque", "Opciones de entrega", "Opciones de<br>embarque", "El contenedor pasa del camión al barco. Con tu ciudad o puerto de destino evaluamos la ruta y los costes.", "Ejemplo de transporte de un contenedor por carretera y mar."],
  [19.5, "Mercados", "Oficina comercial · Panamá", "Elige tu mercado", "Toca un país para seleccionarlo en la cotización. En Panamá encontrarás nuestra oficina comercial.", "Mapa de la oficina comercial en Panamá y los cinco mercados objetivo."],
- [24.5, "Cotizar", "Wexmor Energy · MUST", "Pide tu<br>cotización", "Indica el país, el modelo y la cantidad. Te confirmamos disponibilidad, precio y condiciones de entrega.", "Estaciones MUST de 2, 3 y 6 kW. Solicita una cotización en wexmorenergy.com."]
+ [24.5, "Cotizar", "Pago y entrega", "Pide tu<br>cotización", "Indica el destino y cuántos contenedores necesitas. Aceptamos transferencia bancaria internacional o USDT.", "Estaciones MUST de 2, 3 y 6 kW. Solicita una cotización en wexmorenergy.com."]
 ],
  fr:[
- [0, "Modèles", "Vente en gros · MUST", "Choisissez la<br>puissance", "Comparez les stations MUST de 2, 3 et 6 kW selon les besoins de vos clients.", "Stations MUST de 2, 3 et 6 kW."],
- [5, "Emballage", "Série HBP · 2, 3 et 6 kW", "Emballage des<br>stations", "Chaque station est emballée séparément. Indiquez la quantité souhaitée par modèle.", "Les trois modèles sont emballés dans des cartons MUST."],
- [9, "Chargement", "Commandes en gros", "Chargement du<br>conteneur", "Les cartons sont regroupés dans le conteneur. Nous vérifions la disponibilité et le tarif selon le volume.", "Les cartons entrent dans le conteneur Wexmor Energy."],
+ [0, "Modèles", "Par conteneur · MUST", "Choisissez la<br>puissance", "Comparez les stations MUST de 2, 3 et 6 kW selon les besoins de vos clients.", "Stations MUST de 2, 3 et 6 kW."],
+ [5, "Emballage", "Série HBP · 2, 3 et 6 kW", "Emballage des<br>stations", "Chaque station est emballée séparément. Choisissez une seule référence par conteneur.", "Les trois modèles sont emballés dans des cartons MUST."],
+ [9, "Chargement", "Commande minimale", "Un conteneur<br>complet", "Nous vendons uniquement par conteneur complet. Le nombre de cartons dépend du modèle et de l’emballage.", "Les cartons entrent dans le conteneur Wexmor Energy."],
  [15, "Transport", "Livraison", "Options<br>d’expédition", "Le conteneur passe du camion au navire. La ville ou le port de destination nous permet d’évaluer le trajet et les frais.", "Transport du conteneur par route et par mer."],
  [19.5, "Marchés", "Bureau commercial · Panama", "Votre marché", "Choisissez un pays sur la carte pour le devis. Notre bureau commercial se trouve au Panama.", "Bureau au Panama et cinq marchés cibles."],
- [24.5, "Devis", "Wexmor Energy · MUST", "Demandez<br>un devis", "Indiquez le pays, le modèle et la quantité. Nous vous confirmons la disponibilité, le prix et les conditions de livraison.", "Stations MUST de 2, 3 et 6 kW."]
+ [24.5, "Devis", "Paiement et livraison", "Demandez<br>un devis", "Indiquez le port et le nombre de conteneurs. Paiement par virement bancaire international ou en USDT.", "Stations MUST de 2, 3 et 6 kW."]
  ],
  ht:[
- [0, "Modèl", "Lavant an gwo · MUST", "Chwazi pisans lan", "Konpare estasyon MUST 2, 3 ak 6 kW yo selon bezwen kliyan ou yo.", "Estasyon MUST 2, 3 ak 6 kW."],
- [5, "Anbalaj", "Seri HBP · 2, 3 ak 6 kW", "Anbalaj aparèy yo", "Chak estasyon gen bwat pa li. Di nou konbyen inite ou bezwen pou chak modèl.", "Yo mete twa aparèy yo nan bwat MUST."],
- [9, "Chajman", "Kòmand an gwo", "Chaje kontenè a", "Yo mete bwat yo nan kontenè a. Nou verifye sa ki disponib ak pri a selon kantite ou mande a.", "Bwat yo antre nan kontenè Wexmor Energy a."],
+ [0, "Modèl", "Pa kontenè · MUST", "Chwazi pisans lan", "Konpare estasyon MUST 2, 3 ak 6 kW yo selon bezwen kliyan ou yo.", "Estasyon MUST 2, 3 ak 6 kW."],
+ [5, "Anbalaj", "Seri HBP · 2, 3 ak 6 kW", "Anbalaj aparèy yo", "Chak estasyon gen bwat pa li. Chwazi yon sèl modèl pou chak kontenè.", "Yo mete twa aparèy yo nan bwat MUST."],
+ [9, "Chajman", "Kòmand minimòm", "Yon kontenè<br>plen", "Nou vann sèlman pa kontenè plen. Kantite bwat ki antre ladan l depann de modèl la ak anbalaj la.", "Bwat yo antre nan kontenè Wexmor Energy a."],
  [15, "Transpò", "Livrezon", "Transpò pa bato", "Yo transfere kontenè a soti sou kamyon an pou mete l sou bato a. Bay vil la oswa pò a pou n evalye wout la ak depans yo.", "Transpò kontenè a sou kamyon ak sou bato."],
  [19.5, "Mache", "Biwo komèsyal · Panama", "Chwazi mache ou", "Peze sou yon peyi pou chwazi l nan demann pri a. Biwo komèsyal nou an nan Panama.", "Biwo Panama a ak senk mache nou vize yo."],
- [24.5, "Pri", "Wexmor Energy · MUST", "Mande pri an gwo", "Bay peyi a, modèl la ak kantite a. N ap konfime sa ki disponib, pri a ak kondisyon livrezon yo.", "Estasyon MUST 2, 3 ak 6 kW."]
+ [24.5, "Pri", "Peman ak livrezon", "Mande pri an gwo", "Bay destinasyon an ak kantite kontenè ou bezwen. Nou aksepte transfè labank entènasyonal oswa USDT.", "Estasyon MUST 2, 3 ak 6 kW."]
  ]
 }[language]
 const {sin,cos,PI}=Math
