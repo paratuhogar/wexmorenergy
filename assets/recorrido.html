@@ -63,6 +63,30 @@ footer button[aria-current],footer button:hover{color:#fff}footer button[aria-cu
  header img{width:140px}
  .tools .cta{min-height:32px}
 }
+:host(.inline),:host(.inline) .tour-scroll,:host(.inline) .track{height:100%;background:none;overflow:visible;overscroll-behavior:auto}
+:host(.inline) section{position:static;height:100%;min-height:0;padding-top:0;background:none;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;align-items:center}
+:host(.inline) header{display:none}
+:host(.inline) article,:host(.inline) footer{width:min(88%,1280px)}
+:host(.inline) h2{font-family:Manrope,system-ui,sans-serif;font-weight:800;font-size:clamp(34px,4.3vw,70px)}
+:host(.inline) footer button[aria-current]{color:#ffb561}
+:host(.inline) footer button[aria-current]::before{background:#ffb561}
+@media(max-width:780px) and (orientation:portrait){
+ :host(.inline) h2{font-size:clamp(29px,8.4vw,49px)}
+ :host(.inline) article{gap:clamp(12px,3svh,28px)}
+ :host(.inline) #scene{max-height:40svh}
+ :host(.inline) .end #scene{max-height:29svh}
+}
+@media(max-height:675px){
+ :host(.inline) h2{font-size:clamp(23px,4.6svh,32px)}
+ :host(.inline) article{gap:5px}
+ :host(.inline) #scene{max-height:33svh}
+ :host(.inline) .end #scene{max-height:23svh}
+}
+@media(max-height:530px) and (orientation:landscape){
+ :host(.inline) article{gap:0}
+ :host(.inline) h2{font-size:6svh}
+ :host(.inline) #scene,:host(.inline) .end #scene{max-height:50svh}
+}
 </style>
 <div class="tour-scroll"><div class="track"><section>
 <header><img src="/assets/wexmor.svg" alt="Wexmor Energy">

@@ -308,3 +308,23 @@ html:has(#tour[open]){overflow:hidden}
  .tour-open{margin-top:9px;font-size:13px}
 }
 @media(scripting:none){.tour-open{display:none}}
+
+/* El desplazamiento pertenece a la página, también en pantallas táctiles. */
+#recorrido{height:calc(100dvh + 384svh);background:#08141e;color:#f7fbff}
+.tour-pin{position:sticky;top:0;height:100dvh;min-height:300px;display:flex;flex-direction:column;background:radial-gradient(ellipse at 72% 49%,#244759 0,#122938 31%,transparent 63%),#08141e}
+.tour-bar{display:flex;align-items:center;gap:20px;padding-block:clamp(10px,3.8svh,52px) 6px;font-size:14px;font-weight:700}
+.tour-count{font-variant-numeric:tabular-nums;color:#ffad58;letter-spacing:.07em}
+.tour-guide{color:#c2d2dc;font-weight:600}
+.tour-bar a{margin-left:auto;display:flex;align-items:center;min-height:44px}
+.tour-bar a:hover{color:#ffad58}
+.tour-stage{min-height:0;flex:1}
+.tour-start{display:grid;align-content:center;height:100%;font-size:clamp(25px,4vw,60px)}
+.tour-start p{font-size:.65em;color:#ffad58}
+@media(max-width:780px){
+ .tour-bar{gap:10px;font-size:12px;line-height:1.3;padding-top:1.5svh}
+ .tour-count,.tour-bar a{white-space:nowrap}
+}
+@media(max-width:460px){.tour-guide{max-width:110px}}
+@media(max-width:370px){.tour-guide{display:none}}
+@media(max-height:530px){.tour-bar{padding-block:0}}
+@media(scripting:none),print{#recorrido{display:none}}

@@ -6,43 +6,47 @@ const labels = {
 }[language]
 const chapters = {
  es:[
- [0,'Equipos','Venta mayorista · MUST','Energía para<br>tu mercado','Estaciones MUST al por mayor para importadores y distribuidores de Latinoamérica y el Caribe.','Estaciones MUST de 2, 3 y 6 kW. Imágenes de las series HBP1800 OLV, HBP3000 LV y HBP3300 TLV.'],
- [5,'Embalaje','Serie HBP · 2, 3 y 6 kW','Elige modelo<br>y cantidad','Indícanos cuántas unidades de cada modelo necesitas para tu negocio.','Los tres equipos se embalan en cajas MUST.'],
- [9,'Carga','Pedidos por volumen','Tu pedido<br>mayorista','Consulta la disponibilidad, el pedido mínimo y el precio por volumen de cada modelo.','Las cajas de MUST entran en el contenedor de Wexmor Energy.'],
- [15,'Embarque','Opciones de entrega','¿Dónde recibes<br>tu pedido?','Dinos tu ciudad o puerto de destino para evaluar las opciones de entrega antes de cotizar.','Ejemplo de transporte de un contenedor por carretera y mar.'],
- [19.5,'Mercados','Oficina comercial · Panamá','Desde Panamá<br>para tu mercado','Atendemos consultas de Nicaragua, Costa Rica, Haití, Venezuela y Ecuador.','Mapa de la oficina comercial en Panamá y los cinco mercados objetivo.'],
- [24.5,'Cotizar','Wexmor Energy · MUST','Cotización<br>mayorista','Envíanos tu país, el modelo y la cantidad que necesitas.','Estaciones MUST de 2, 3 y 6 kW. Solicita una cotización en wexmorenergy.com.']
+ [0, "Equipos", "Venta mayorista · MUST", "Elige la potencia", "Compara las estaciones MUST de 2, 3 y 6 kW según las necesidades de tus clientes.", "Estaciones MUST de 2, 3 y 6 kW. Imágenes de las series HBP1800 OLV, HBP3000 LV y HBP3300 TLV."],
+ [5, "Embalaje", "Serie HBP · 2, 3 y 6 kW", "Embalaje de<br>los equipos", "Cada estación va en su propia caja. Indica cuántas unidades quieres de cada modelo.", "Los tres equipos se embalan en cajas MUST."],
+ [9, "Carga", "Pedidos por volumen", "Carga del<br>contenedor", "Las cajas se agrupan en el contenedor. Consultamos la disponibilidad y el precio según el volumen de tu pedido.", "Las cajas de MUST entran en el contenedor de Wexmor Energy."],
+ [15, "Embarque", "Opciones de entrega", "Opciones de<br>embarque", "El contenedor pasa del camión al barco. Con tu ciudad o puerto de destino evaluamos la ruta y los costes.", "Ejemplo de transporte de un contenedor por carretera y mar."],
+ [19.5, "Mercados", "Oficina comercial · Panamá", "Elige tu mercado", "Toca un país para seleccionarlo en la cotización. En Panamá encontrarás nuestra oficina comercial.", "Mapa de la oficina comercial en Panamá y los cinco mercados objetivo."],
+ [24.5, "Cotizar", "Wexmor Energy · MUST", "Pide tu<br>cotización", "Indica el país, el modelo y la cantidad. Te confirmamos disponibilidad, precio y condiciones de entrega.", "Estaciones MUST de 2, 3 y 6 kW. Solicita una cotización en wexmorenergy.com."]
 ],
  fr:[
- [0,'Modèles','Vente en gros · MUST','L’énergie pour<br>votre marché','Stations MUST en gros pour les importateurs et distributeurs d’Amérique latine et des Caraïbes.','Stations MUST de 2, 3 et 6 kW.'],
- [5,'Emballage','Série HBP · 2, 3 et 6 kW','Modèles et<br>quantités','Indiquez le nombre d’unités souhaité pour chaque modèle.','Les trois modèles sont emballés dans des cartons MUST.'],
- [9,'Chargement','Vente en gros','Votre commande<br>en gros','Vérifiez la disponibilité, le minimum de commande et les tarifs par volume pour chaque modèle.','Les cartons entrent dans le conteneur Wexmor Energy.'],
- [15,'Transport','Livraison','Où livrer votre<br>commande ?','Précisez la ville ou le port de destination pour étudier les options de livraison avant le devis.','Transport du conteneur par route et par mer.'],
- [19.5,'Marchés','Bureau commercial · Panama','Du Panama à<br>votre marché','Nous traitons les demandes du Nicaragua, du Costa Rica, d’Haïti, du Venezuela et de l’Équateur.','Bureau au Panama et cinq marchés cibles.'],
- [24.5,'Devis','Wexmor Energy · MUST','Votre devis<br>de gros','Indiquez votre pays, le modèle et la quantité souhaitée.','Stations MUST de 2, 3 et 6 kW.']
+ [0, "Modèles", "Vente en gros · MUST", "Choisissez la<br>puissance", "Comparez les stations MUST de 2, 3 et 6 kW selon les besoins de vos clients.", "Stations MUST de 2, 3 et 6 kW."],
+ [5, "Emballage", "Série HBP · 2, 3 et 6 kW", "Emballage des<br>stations", "Chaque station est emballée séparément. Indiquez la quantité souhaitée par modèle.", "Les trois modèles sont emballés dans des cartons MUST."],
+ [9, "Chargement", "Commandes en gros", "Chargement du<br>conteneur", "Les cartons sont regroupés dans le conteneur. Nous vérifions la disponibilité et le tarif selon le volume.", "Les cartons entrent dans le conteneur Wexmor Energy."],
+ [15, "Transport", "Livraison", "Options<br>d’expédition", "Le conteneur passe du camion au navire. La ville ou le port de destination nous permet d’évaluer le trajet et les frais.", "Transport du conteneur par route et par mer."],
+ [19.5, "Marchés", "Bureau commercial · Panama", "Votre marché", "Choisissez un pays sur la carte pour le devis. Notre bureau commercial se trouve au Panama.", "Bureau au Panama et cinq marchés cibles."],
+ [24.5, "Devis", "Wexmor Energy · MUST", "Demandez<br>un devis", "Indiquez le pays, le modèle et la quantité. Nous vous confirmons la disponibilité, le prix et les conditions de livraison.", "Stations MUST de 2, 3 et 6 kW."]
  ],
  ht:[
- [0,'Modèl','Lavant an gwo · MUST','Enèji pou<br>mache ou','Estasyon MUST an gwo pou enpòtatè ak distribitè nan Amerik Latin ak Karayib la.','Estasyon MUST 2, 3 ak 6 kW.'],
- [5,'Anbalaj','Seri HBP · 2, 3 ak 6 kW','Chwazi modèl<br>ak kantite','Di nou konbyen inite ou bezwen pou chak modèl.','Yo mete twa aparèy yo nan bwat MUST.'],
- [9,'Chajman','Lavant an gwo','Kòmand ou<br>an gwo','Mande ki modèl ki disponib, kantite minimòm ak pri selon kantite a.','Bwat yo antre nan kontenè Wexmor Energy a.'],
- [15,'Transpò','Livrezon','Ki kote pou n<br>livre kòmand ou ?','Bay non vil la oswa pò a pou n ka evalye opsyon livrezon yo anvan nou ba w pri a.','Transpò kontenè a sou kamyon ak sou bato.'],
- [19.5,'Mache','Biwo komèsyal · Panama','Soti Panama pou<br>mache ou','Nou resevwa demann ki soti Nikaragwa, Kosta Rika, Ayiti, Venezyela ak Ekwatè.','Biwo Panama a ak senk mache nou vize yo.'],
- [24.5,'Pri','Wexmor Energy · MUST','Mande pri<br>an gwo','Voye non peyi ou, modèl la ak kantite ou bezwen an.','Estasyon MUST 2, 3 ak 6 kW.']
+ [0, "Modèl", "Lavant an gwo · MUST", "Chwazi pisans lan", "Konpare estasyon MUST 2, 3 ak 6 kW yo selon bezwen kliyan ou yo.", "Estasyon MUST 2, 3 ak 6 kW."],
+ [5, "Anbalaj", "Seri HBP · 2, 3 ak 6 kW", "Anbalaj aparèy yo", "Chak estasyon gen bwat pa li. Di nou konbyen inite ou bezwen pou chak modèl.", "Yo mete twa aparèy yo nan bwat MUST."],
+ [9, "Chajman", "Kòmand an gwo", "Chaje kontenè a", "Yo mete bwat yo nan kontenè a. Nou verifye sa ki disponib ak pri a selon kantite ou mande a.", "Bwat yo antre nan kontenè Wexmor Energy a."],
+ [15, "Transpò", "Livrezon", "Transpò pa bato", "Yo transfere kontenè a soti sou kamyon an pou mete l sou bato a. Bay vil la oswa pò a pou n evalye wout la ak depans yo.", "Transpò kontenè a sou kamyon ak sou bato."],
+ [19.5, "Mache", "Biwo komèsyal · Panama", "Chwazi mache ou", "Peze sou yon peyi pou chwazi l nan demann pri a. Biwo komèsyal nou an nan Panama.", "Biwo Panama a ak senk mache nou vize yo."],
+ [24.5, "Pri", "Wexmor Energy · MUST", "Mande pri an gwo", "Bay peyi a, modèl la ak kantite a. N ap konfime sa ki disponib, pri a ak kondisyon livrezon yo.", "Estasyon MUST 2, 3 ak 6 kW."]
  ]
 }[language]
 const {sin,cos,PI}=Math
 const duration=29
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
 
-export function mount(dialog, markup) {
+export function mount(parent, markup) {
+ const inline = parent.classList.contains('tour-stage')
+ const route = parent.closest('#recorrido')
  const host = document.createElement('div')
  const root = host.attachShadow({mode:'open'})
- root.innerHTML = markup
+ root.append(markup)
+ if(inline)host.className="inline"
  const el=id=>root.getElementById(id),all=q=>[...root.querySelectorAll(q)]
  const scroll = root.querySelector('.tour-scroll')
  el('close').ariaLabel=labels[2]
- el('close').onclick=()=>dialog.close()
- all('.cta').forEach((a,i)=>a.textContent=labels[i]+' ↗')
+ if(inline)root.querySelector('header').remove()
+ else el('close').onclick=()=>parent.close()
+ all('.cta').forEach(a=>a.textContent=labels[a.closest('#contact')?1:0]+' ↗')
  all('.market').forEach((a,i)=>{
   a.setAttribute('aria-label',labels[i+7])
   a.querySelector('text').textContent=labels[i+7]
@@ -57,7 +61,7 @@ export function mount(dialog, markup) {
    field.value=a.dataset.country
    for(const name of ['input','change'])field.dispatchEvent(new Event(name,{bubbles:true}))
   }
-  dialog.close()
+  if(!inline)parent.close()
   target.tabIndex=-1
   target.focus({preventScroll:true})
   target.scrollIntoView()
@@ -67,6 +71,12 @@ export function mount(dialog, markup) {
   const b=document.createElement('button')
   b.innerHTML='<b>0'+(i+1)+'</b>'+c[1]
   b.onclick=()=>{
+   if(inline){
+    const position=(i+.5)/chapters.length
+    const bounds=route.getBoundingClientRect()
+    window.scrollBy(0,bounds.top+position*(bounds.height-parent.parentElement.offsetHeight))
+    return
+   }
    const moment=frame && !reduce.matches?c[0]:still[i]
    seek(moment)
   }
@@ -172,6 +182,7 @@ export function mount(dialog, markup) {
    root.querySelector('section').classList.toggle('end',index===5)
    el('contact').style.display=index===5?'block':'none'
    nav.forEach((b,j)=>j===index?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'))
+   if(inline)route.querySelector('.tour-count').textContent='0'+(index+1)+' / 06'
    current=index
   }
   nav.forEach((b,j)=>{
@@ -185,10 +196,10 @@ export function mount(dialog, markup) {
   if(productAlpha>0)devices.forEach((g,i)=>{
    const drop=p-.26*i,pack=smooth(drop,.05,.75),down=smooth(drop,.8,1.87)
    const into=1-smooth(drop,1.86,2.05)
-   const enter=t>20?smooth(t,24.1+.08*i,24.87+.08*i):smooth(t,0,.9+i*.1)
+   const enter=t>20?smooth(t,24.1+.08*i,24.87+.08*i):inline?smooth(t,.18*i,1.6+.2*i):smooth(t,0,.9+i*.1)
    const scale=mix(1,[.71,.56,.45][i],pack*(1-show))
-   g.setAttribute('transform','translate(0 '+(350+(-135*pack+166*down)*(1-show)+20*(1-enter))+') scale('+scale+')')
-   fade(g,t>20?enter:into)
+   g.setAttribute('transform','translate(0 '+(350+(-135*pack+166*down)*(1-show)+(inline&&t<5?65:20)*(1-enter))+') scale('+scale+')')
+   fade(g,t>20?enter:inline && t<5 ? .55+.45*enter : into)
    fade(plinths[i],t>20?enter:1-pack)
    fade(ratings[i],t>20?enter:1-smooth(drop,0,.42))
   })
@@ -214,6 +225,34 @@ export function mount(dialog, markup) {
    fade(m,alpha)
    m.setAttribute('tabindex',alpha>.6?'0':'-1')
   })
+ }
+ parent.replaceChildren(host)
+ if(inline){
+  const pin=parent.parentElement
+  // Each chapter occupies the same scrolling distance, with its key frame in the middle.
+  let queued=false, previous=-1
+  function update(){
+   queued=false
+   const bounds=route.getBoundingClientRect()
+   const progress=Math.max(0,Math.min(1,-bounds.top/(bounds.height-pin.offsetHeight)))
+   const value=progress*chapters.length
+   const i=Math.min(chapters.length-1,Math.floor(value))
+   const u=value-i
+   const from=chapters[i][0]
+   const to=chapters[i+1]?.[0]??duration
+   const t=reduce.matches?still[i]:u<.5?mix(from,still[i],2*u):mix(still[i],to,2*u-1)
+   if(t===previous)return
+   previous=t
+   paint(t)
+  }
+  function schedule(){
+   if(!queued){queued=true;requestAnimationFrame(update)}
+  }
+  window.addEventListener('scroll',schedule,{passive:true})
+  window.addEventListener('resize',schedule)
+  reduce.addEventListener('change',schedule)
+  update()
+  return
  }
  const play=el('play')
  let time=0,frame=0,last=0
@@ -248,18 +287,17 @@ export function mount(dialog, markup) {
  play.onclick=()=>frame?stop():start()
  let lastScroll=0
  scroll.addEventListener('scroll',()=>{
-  if(!dialog.open || scroll.scrollTop===lastScroll)return
+  if(!parent.open || scroll.scrollTop===lastScroll)return
   lastScroll=scroll.scrollTop
   const fraction=Math.min(1,Math.max(0,scroll.scrollTop/(scroll.scrollHeight-scroll.clientHeight)))
   stop()
   seek(reduce.matches?still[Math.min(5,Math.floor(fraction*6))]:duration*fraction)
  },{passive:true})
- dialog.addEventListener('close',()=>{if(!dialog.open)stop()})
+ parent.addEventListener('close',()=>{if(!parent.open)stop()})
  reduce.addEventListener('change',stop)
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
- dialog.replaceChildren(host)
  return function open(){
-  dialog.showModal()
+  parent.showModal()
   lastScroll=scroll.scrollTop=0
   stop()
   seek(reduce.matches?still[0]:0)

@@ -213,28 +213,52 @@ for(const link of document.querySelectorAll('.network a[data-iso]')){
 }
 
 const tourButton = $('.tour-open')
-if (tourButton && window.HTMLDialogElement) {
-  const dialog = $('#tour')
+if (tourButton) {
+  const route = $('#recorrido')
+  const stage = $('.tour-stage')
   const error = $('#tour-error')
-  let startTour
+  let assets, startTour
+
+  async function loadTour() {
+    const [module, response] = await Promise.all([
+      import('./recorrido.js?v=5'), fetch('/assets/recorrido.html?v=5')
+    ])
+    if (!response.ok) throw Error('Tour unavailable')
+    const template = document.createElement('template')
+    template.innerHTML = await response.text()
+    await Promise.all([...template.content.querySelectorAll('image')].map(node => {
+      const photo = new Image()
+      photo.src = node.getAttribute('href')
+      return photo.decode()
+    }))
+    return parent => module.mount(parent, template.content.cloneNode(true))
+  }
+  function getTour() {
+    return assets ||= loadTour().catch(e => {assets = null; throw e})
+  }
+  async function onApproach() {
+    const area = route.getBoundingClientRect()
+    if (area.bottom <= 0 || area.top > innerHeight + 160 || (!scrollY && area.top > innerHeight * .65)) return
+    window.removeEventListener('scroll', onApproach)
+    window.removeEventListener('resize', onApproach)
+    try {
+      const mount = await getTour()
+      mount(stage)
+    } catch {
+      route.hidden = true
+    }
+  }
+  window.addEventListener('scroll', onApproach, {passive:true})
+  window.addEventListener('resize', onApproach)
+  onApproach()
   tourButton.onclick = async () => {
     if (tourButton.hasAttribute('aria-busy')) return
     error.hidden = true
     tourButton.setAttribute('aria-busy','true')
     try {
       if (!startTour) {
-        const [module, response] = await Promise.all([
-          import('./recorrido.js'), fetch('/assets/recorrido.html')
-        ])
-        if (!response.ok) throw Error('Tour unavailable')
-        const template = document.createElement('template')
-        template.innerHTML = await response.text()
-        await Promise.all([...template.content.querySelectorAll('image')].map(node => {
-          const photo = new Image()
-          photo.src = node.getAttribute('href')
-          return photo.decode()
-        }))
-        startTour = module.mount(dialog, template.innerHTML)
+        const mount = await getTour()
+        startTour = mount($('#tour'))
       }
       tourButton.focus({preventScroll:true})
       startTour()
