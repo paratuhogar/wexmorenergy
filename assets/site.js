@@ -227,7 +227,14 @@ if (tourButton && window.HTMLDialogElement) {
           import('./recorrido.js'), fetch('/assets/recorrido.html')
         ])
         if (!response.ok) throw Error('Tour unavailable')
-        startTour = module.mount(dialog, await response.text())
+        const template = document.createElement('template')
+        template.innerHTML = await response.text()
+        await Promise.all([...template.content.querySelectorAll('image')].map(node => {
+          const photo = new Image()
+          photo.src = node.getAttribute('href')
+          return photo.decode()
+        }))
+        startTour = module.mount(dialog, template.innerHTML)
       }
       tourButton.focus({preventScroll:true})
       startTour()
