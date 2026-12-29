@@ -211,3 +211,31 @@ for(const link of document.querySelectorAll('.network a[data-iso]')){
     link.addEventListener(event,()=>peer.classList.toggle('lit',link.matches(':hover,:focus-visible')))
   }
 }
+
+const tourButton = $('.tour-open')
+if (tourButton && window.HTMLDialogElement) {
+  const dialog = $('#tour')
+  const error = $('#tour-error')
+  let startTour
+  tourButton.onclick = async () => {
+    if (tourButton.hasAttribute('aria-busy')) return
+    error.hidden = true
+    tourButton.setAttribute('aria-busy','true')
+    try {
+      if (!startTour) {
+        const [module, response] = await Promise.all([
+          import('./recorrido.js'), fetch('/assets/recorrido.html')
+        ])
+        if (!response.ok) throw Error('Tour unavailable')
+        startTour = module.mount(dialog, await response.text())
+      }
+      tourButton.focus({preventScroll:true})
+      startTour()
+    } catch (e) {
+      error.hidden = false
+      console.error(e)
+    } finally {
+      tourButton.removeAttribute('aria-busy')
+    }
+  }
+}
