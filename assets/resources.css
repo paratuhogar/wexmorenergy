@@ -11,7 +11,7 @@
 .resource-file svg{margin-left:auto;color:#914500;flex:none}
 .resources small{display:block;font-size:13px;font-weight:600;color:var(--muted)}
 .resource-file:is(:hover,:focus-visible),.resource-video:is(:hover,:focus-visible){color:#914500;text-decoration:none}
-.resource-photos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:32px}
+.resource-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:32px}
 .resource-photos a{cursor:zoom-in;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .resource-photos a:is(:hover,:focus-visible){border-color:#914500}
 .resource-photos img{object-fit:contain;aspect-ratio:1}
